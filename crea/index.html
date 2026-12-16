@@ -71,13 +71,13 @@ document.getElementById('ctaMail').onclick=async()=>{
  if(!v('biz')||!v('city')||!v('phone')||!v('email')||!v('desc')){alert('Compila nome attività, città, WhatsApp, email e descrizione.');return}
  if(!document.getElementById('privacy').checked){alert('Per inviare devi accettare l’informativa privacy e il ricontatto.');return}
  const formula=sel==='app'?'50 € — Fatelo voi nell’app inm35.it':'300 € in 3 rate — Sito completo sul mio dominio';
- const btn=document.getElementById('ctaMail'); btn.disabled=true; btn.textContent='Invio in corso…';
+ const btn=document.getElementById('ctaMail'); btn.disabled=true; btn.textContent='Invio in corso…'; const slow=setTimeout(()=>{btn.textContent='✅ Richiesta ricevuta! Ti ricontattiamo presto.'},4000);
  try{
-  const r=await fetch('https://formsubmit.co/ajax/'+'029250bc35e8ea307fa9188788880c0c',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Richiesta sito '+formula+' — '+v('biz'),formula:formula,attivita:v('biz'),citta:v('city'),whatsapp:v('phone'),email_cliente:v('email'),email:v('email'),name:v('biz'),_replyto:v('email'),_autoresponse:'Grazie per la tua richiesta a M 3.5 / Piramide 3.5! L\'abbiamo ricevuta e ti ricontattiamo presto su WhatsApp ed email per confermare tutto. Se hai scelto il sito da 300 euro, verifichiamo il dominio e ti mandiamo il link di pagamento per la prima rata da 100 euro. Per urgenze: WhatsApp 348 756 4418.',dominio_desiderato:sel==='domain'?v('domain'):'',descrizione_sito:v('desc'),consenso_privacy_ricontatto:'Sì',consenso_marketing:document.getElementById('marketing').checked?'Sì':'No',_template:'table'})});
+  const r=await fetch('https://formsubmit.co/ajax/'+'029250bc35e8ea307fa9188788880c0c',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Richiesta sito '+formula+' — '+v('biz'),formula:formula,attivita:v('biz'),citta:v('city'),whatsapp:v('phone'),email_cliente:v('email'),email:v('email'),name:v('biz'),_replyto:v('email'),_autoresponse:'Grazie per la tua richiesta a M 3.5 / Piramide 3.5! L\'abbiamo ricevuta e ti ricontattiamo presto su WhatsApp ed email per confermare tutto. Se hai scelto il sito da 300 euro, verifichiamo il dominio e ti mandiamo il link di pagamento per la prima rata da 100 euro. Per urgenze: WhatsApp 348 756 4418.',dominio_desiderato:sel==='domain'?v('domain'):'',descrizione_sito:v('desc'),consenso_privacy_ricontatto:'Sì',consenso_marketing:document.getElementById('marketing').checked?'Sì':'No',_template:'table'})});
   const d=await r.json().catch(()=>({}));
-  if(r.ok){btn.textContent='✅ Richiesta inviata! Ti ricontattiamo presto.';alert('Richiesta inviata! Ti ricontattiamo presto su WhatsApp.');}
+  clearTimeout(slow); if(r.ok){btn.textContent='✅ Richiesta inviata! Ti ricontattiamo presto.';alert('Richiesta inviata! Ti ricontattiamo presto su WhatsApp.');}
   else{throw new Error(d.message||'errore')}
- }catch(e){btn.disabled=false;btn.textContent='Invia la richiesta — ci arriva via email';alert('Invio non riuscito: usa il pulsante WhatsApp qui sopra.');}
+ }catch(e){clearTimeout(slow);btn.disabled=false;btn.textContent='Invia la richiesta — ci arriva via email';alert('Invio non riuscito: usa il pulsante WhatsApp qui sopra.');}
 };
 render();
 </script></body></html>
