@@ -58,7 +58,7 @@ document.getElementById('ctaMail').onclick=async()=>{
  const formula=sel==='app'?'50 € — Fatelo voi nell’app inm35.it':'300 € in 3 rate — Sito completo sul mio dominio';
  const btn=document.getElementById('ctaMail'); btn.disabled=true; btn.textContent='Invio in corso…';
  try{
-  const r=await fetch('https://formsubmit.co/ajax/'+['startupm3.5','gmail.com'].join('@'),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Richiesta sito '+formula+' — '+v('biz'),formula:formula,attivita:v('biz'),citta:v('city'),whatsapp:v('phone'),dominio_desiderato:sel==='domain'?v('domain'):'',descrizione_sito:v('desc'),_template:'table'})});
+  const r=await fetch('https://formsubmit.co/ajax/'+'029250bc35e8ea307fa9188788880c0c',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Richiesta sito '+formula+' — '+v('biz'),formula:formula,attivita:v('biz'),citta:v('city'),whatsapp:v('phone'),dominio_desiderato:sel==='domain'?v('domain'):'',descrizione_sito:v('desc'),_template:'table'})});
   const d=await r.json().catch(()=>({}));
   if(r.ok){btn.textContent='✅ Richiesta inviata! Ti ricontattiamo presto.';alert('Richiesta inviata! Ti ricontattiamo presto su WhatsApp.');}
   else{throw new Error(d.message||'errore')}
