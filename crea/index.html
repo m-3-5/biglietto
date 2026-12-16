@@ -21,6 +21,7 @@ label{display:block;font-weight:800;margin:14px 0 6px}input,textarea{width:100%;
 <label>Nome attività *</label><input id="biz" placeholder="Es. Pizzeria Da Mario">
 <label>Città *</label><input id="city" placeholder="Es. Senise">
 <label>Il tuo WhatsApp *</label><input id="phone" inputmode="tel" placeholder="Numero dove ricontattarti">
+<label>La tua email *</label><input id="email" type="email" inputmode="email" placeholder="Email dove mandarti conferma e preventivo">
 <div id="domainBox" style="display:none"><label>Dominio che desideri</label><input id="domain" placeholder="Es. pizzeriadamario.it"></div>
 <label>Descrivi esattamente come vuoi il sito *</label>
 <textarea id="desc" rows="5" placeholder="Cosa vendi, servizi, prodotti, orari, colori e cosa devono fare i clienti: chiamare, prenotare, ordinare..."></textarea>
@@ -47,18 +48,18 @@ function render(){
 document.getElementById('cta').onclick=()=>{
  if(sel==='diy'){location.href='https://inm35.it/crea-sito?ref=facebook-modulo-sito-1euro';return}
  const v=id=>document.getElementById(id).value.trim();
- if(!v('biz')||!v('city')||!v('phone')||!v('desc')){alert('Compila nome attività, città, WhatsApp e descrizione.');return}
+ if(!v('biz')||!v('city')||!v('phone')||!v('email')||!v('desc')){alert('Compila nome attività, città, WhatsApp, email e descrizione.');return}
  const formula=sel==='app'?'50 € — Fatelo voi nell’app inm35.it':'300 € in 3 rate — Sito completo sul mio dominio';
- const text=`Ciao Max, voglio il sito: ${formula}\nAttività: ${v('biz')}\nCittà: ${v('city')}\nWhatsApp: ${v('phone')}${sel==='domain'?'\nDominio desiderato: '+v('domain'):''}\nCome voglio il sito: ${v('desc')}`;
+ const text=`Ciao Max, voglio il sito: ${formula}\nAttività: ${v('biz')}\nCittà: ${v('city')}\nWhatsApp: ${v('phone')}\nEmail: ${v('email')}${sel==='domain'?'\nDominio desiderato: '+v('domain'):''}\nCome voglio il sito: ${v('desc')}`;
  location.href='https://wa.me/393487564418?text='+encodeURIComponent(text);
 };
 document.getElementById('ctaMail').onclick=async()=>{
  const v=id=>document.getElementById(id).value.trim();
- if(!v('biz')||!v('city')||!v('phone')||!v('desc')){alert('Compila nome attività, città, WhatsApp e descrizione.');return}
+ if(!v('biz')||!v('city')||!v('phone')||!v('email')||!v('desc')){alert('Compila nome attività, città, WhatsApp, email e descrizione.');return}
  const formula=sel==='app'?'50 € — Fatelo voi nell’app inm35.it':'300 € in 3 rate — Sito completo sul mio dominio';
  const btn=document.getElementById('ctaMail'); btn.disabled=true; btn.textContent='Invio in corso…';
  try{
-  const r=await fetch('https://formsubmit.co/ajax/'+'029250bc35e8ea307fa9188788880c0c',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Richiesta sito '+formula+' — '+v('biz'),formula:formula,attivita:v('biz'),citta:v('city'),whatsapp:v('phone'),dominio_desiderato:sel==='domain'?v('domain'):'',descrizione_sito:v('desc'),_template:'table'})});
+  const r=await fetch('https://formsubmit.co/ajax/'+'029250bc35e8ea307fa9188788880c0c',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Richiesta sito '+formula+' — '+v('biz'),formula:formula,attivita:v('biz'),citta:v('city'),whatsapp:v('phone'),email_cliente:v('email'),_replyto:v('email'),_autoresponse:'Grazie per la tua richiesta a M 3.5 / Piramide 3.5! L\'abbiamo ricevuta e ti ricontattiamo presto su WhatsApp ed email per confermare tutto. Se hai scelto il sito da 300 euro, verifichiamo il dominio e ti mandiamo il link di pagamento per la prima rata da 100 euro. Per urgenze: WhatsApp 348 756 4418.',dominio_desiderato:sel==='domain'?v('domain'):'',descrizione_sito:v('desc'),_template:'table'})});
   const d=await r.json().catch(()=>({}));
   if(r.ok){btn.textContent='✅ Richiesta inviata! Ti ricontattiamo presto.';alert('Richiesta inviata! Ti ricontattiamo presto su WhatsApp.');}
   else{throw new Error(d.message||'errore')}
