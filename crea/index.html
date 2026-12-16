@@ -40,6 +40,7 @@ label{display:block;font-weight:800;margin:14px 0 6px}input,textarea{width:100%;
 </div>
 <button class="cta" id="cta">Invia la richiesta su WhatsApp</button>
 
+<button class="cta" id="ctaMsg" style="background:#fff;color:#10240a">💙 Invia su Messenger</button>
 <div id="waiting" style="display:none;text-align:center;margin:14px 0;padding:16px;border-radius:18px;background:#ffffff14;border:1px solid #b6ff5e55"><div id="waitingIcon" style="font-size:64px;line-height:1.1">▲</div><div id="waitingText" style="font-size:19px;font-weight:800;margin-top:8px"></div><div style="opacity:.85;margin-top:6px">Stiamo inviando la tua richiesta… non chiudere la pagina 💚</div></div>
 <a class="alt" href="https://docs.google.com/forms/d/e/1FAIpQLSdCEHbtpq9DcGmPA26HMwyAe8BEgThrvNTTLSc6OsrJTVAgMg/viewform">Preferisci il modulo Google? Compilalo qui</a>
 <p class="small">Nessun pagamento ora: ti ricontattiamo per confermare tutto. WhatsApp 348 756 4418 • info@inm35.net</p>
@@ -79,7 +80,17 @@ document.getElementById('cta').onclick=()=>{
  const text=`Ciao Max! 👋\nVorrei il mio sito: ${formula} ✨\n\n🏪 Attività: ${v('biz')}\n📍 Città: ${v('city')}\n📱 WhatsApp: ${v('phone')}\n✉️ Email: ${v('email')}${sel==='domain'?'\n🌐 Dominio desiderato: '+v('domain'):''}\n\n💭 Come lo vorrei:\n${v('desc')}\n\nGrazie! 💚`;
  location.href='https://wa.me/393487564418?text='+encodeURIComponent(text);
 };
-document.getElementById('ctaMail').onclick=async()=>{
+document.getElementById('ctaMsg').onclick=async()=>{
+ if(sel==='diy'){location.href='https://inm35.it/crea-sito?ref=facebook-modulo-sito-1euro';return}
+ const v=id=>document.getElementById(id).value.trim();
+ if(!v('biz')||!v('city')||!v('phone')||!v('email')||!v('desc')){alert('Compila nome attività, città, WhatsApp, email e descrizione.');return}
+ if(!document.getElementById('privacy').checked){alert('Per inviare devi accettare l’informativa privacy e il ricontatto.');return}
+ const formula=sel==='app'?'50 € — Fatelo voi nell’app inm35.it':'300 € in 3 rate — Sito completo sul mio dominio';
+ const text=`Ciao Max! 👋\nVorrei il mio sito: ${formula} ✨\n\n🏪 Attività: ${v('biz')}\n📍 Città: ${v('city')}\n📱 WhatsApp: ${v('phone')}\n✉️ Email: ${v('email')}${sel==='domain'?'\n🌐 Dominio desiderato: '+v('domain'):''}\n\n💭 Come lo vorrei:\n${v('desc')}\n\nGrazie! 💚`;
+ try{await navigator.clipboard.writeText(text);alert('Richiesta copiata 💙 Ora si apre Messenger: incollala e premi Invia.')}catch(e){alert('Ora si apre Messenger: scrivici la tua richiesta.')}
+ location.href='https://m.me/ProgettoPiramide35';
+};
+document.getElementById('ctaMail') && (document.getElementById('ctaMail').onclick=async()=>{
  const v=id=>document.getElementById(id).value.trim();
  if(!v('biz')||!v('city')||!v('phone')||!v('email')||!v('desc')){alert('Compila nome attività, città, WhatsApp, email e descrizione.');return}
  if(!document.getElementById('privacy').checked){alert('Per inviare devi accettare l’informativa privacy e il ricontatto.');return}
