@@ -26,6 +26,7 @@ label{display:block;font-weight:800;margin:14px 0 6px}input,textarea{width:100%;
 <textarea id="desc" rows="5" placeholder="Cosa vendi, servizi, prodotti, orari, colori e cosa devono fare i clienti: chiamare, prenotare, ordinare..."></textarea>
 </div>
 <button class="cta" id="cta">Invia la richiesta su WhatsApp</button>
+<button class="cta" id="ctaMail" style="background:#fff;color:#10240a">Invia la richiesta via email</button>
 <a class="alt" href="https://docs.google.com/forms/d/e/1FAIpQLSdCEHbtpq9DcGmPA26HMwyAe8BEgThrvNTTLSc6OsrJTVAgMg/viewform">Preferisci il modulo Google? Compilalo qui</a>
 <p class="small">Nessun pagamento ora: ti ricontattiamo per confermare tutto. WhatsApp 348 756 4418 • info@inm35.net</p>
 </main><script>
@@ -40,6 +41,7 @@ function render(){
  const o=options.find(x=>x.id===sel);
  document.getElementById('cta').textContent=o.cta;
  document.getElementById('fields').style.display=sel==='diy'?'none':'block';
+ document.getElementById('ctaMail').style.display=sel==='diy'?'none':'block';
  document.getElementById('domainBox').style.display=sel==='domain'?'block':'none';
 }
 document.getElementById('cta').onclick=()=>{
@@ -49,6 +51,14 @@ document.getElementById('cta').onclick=()=>{
  const formula=sel==='app'?'50 € — Fatelo voi nell’app inm35.it':'300 € in 3 rate — Sito completo sul mio dominio';
  const text=`Ciao Max, voglio il sito: ${formula}\nAttività: ${v('biz')}\nCittà: ${v('city')}\nWhatsApp: ${v('phone')}${sel==='domain'?'\nDominio desiderato: '+v('domain'):''}\nCome voglio il sito: ${v('desc')}`;
  location.href='https://wa.me/393487564418?text='+encodeURIComponent(text);
+};
+document.getElementById('ctaMail').onclick=()=>{
+ const v=id=>document.getElementById(id).value.trim();
+ if(!v('biz')||!v('city')||!v('phone')||!v('desc')){alert('Compila nome attività, città, WhatsApp e descrizione.');return}
+ const formula=sel==='app'?'50 € — Fatelo voi nell’app inm35.it':'300 € in 3 rate — Sito completo sul mio dominio';
+ const subject='Richiesta sito '+formula+' — '+v('biz');
+ const body=`Ciao Max, voglio il sito: ${formula}\nAttività: ${v('biz')}\nCittà: ${v('city')}\nWhatsApp: ${v('phone')}${sel==='domain'?'\nDominio desiderato: '+v('domain'):''}\nCome voglio il sito: ${v('desc')}`;
+ location.href='mailto:info@inm35.net?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 };
 render();
 </script></body></html>
