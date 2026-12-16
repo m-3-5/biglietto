@@ -40,6 +40,7 @@ label{display:block;font-weight:800;margin:14px 0 6px}input,textarea{width:100%;
 </div>
 <button class="cta" id="cta">Invia la richiesta su WhatsApp</button>
 <button class="cta" id="ctaMail" style="background:#fff;color:#10240a">Invia la richiesta — ci arriva via email</button>
+<div id="waiting" style="display:none;text-align:center;margin:14px 0;padding:16px;border-radius:18px;background:#ffffff14;border:1px solid #b6ff5e55"><div style="font-size:34px;line-height:1">▲</div><div id="waitingText" style="font-size:19px;font-weight:800;margin-top:8px"></div><div style="opacity:.85;margin-top:6px">Stiamo inviando la tua richiesta… non chiudere la pagina 💚</div></div>
 <a class="alt" href="https://docs.google.com/forms/d/e/1FAIpQLSdCEHbtpq9DcGmPA26HMwyAe8BEgThrvNTTLSc6OsrJTVAgMg/viewform">Preferisci il modulo Google? Compilalo qui</a>
 <p class="small">Nessun pagamento ora: ti ricontattiamo per confermare tutto. WhatsApp 348 756 4418 • info@inm35.net</p>
 </main><script>
@@ -71,13 +72,13 @@ document.getElementById('ctaMail').onclick=async()=>{
  if(!v('biz')||!v('city')||!v('phone')||!v('email')||!v('desc')){alert('Compila nome attività, città, WhatsApp, email e descrizione.');return}
  if(!document.getElementById('privacy').checked){alert('Per inviare devi accettare l’informativa privacy e il ricontatto.');return}
  const formula=sel==='app'?'50 € — Fatelo voi nell’app inm35.it':'300 € in 3 rate — Sito completo sul mio dominio';
- const btn=document.getElementById('ctaMail'); btn.disabled=true; btn.textContent='Invio in corso…'; const slow=setTimeout(()=>{btn.textContent='Ancora pochi secondi… non chiudere la pagina'},4000);
+ const btn=document.getElementById('ctaMail'); btn.disabled=true; const msgs=['Potrai creare il tuo sito web 🌐','Potrai creare il tuo magazzino digitale 📦','Potrai creare le tue promo nel sito 🏷️','Collegando Facebook, le tue promo #promo appaiono anche sul sito 📘','Tutto questo in un’unica app: inm35.it ✨','Potrai farti trovare dai clienti del tuo paese 📍','Potrai tradurre e indicizzare il tuo sito su Google 🔎','Piramide 3.5: cultura digitale, formazione e comunità ▲','M 3.5: siti, e-commerce, SEO e social per la tua attività 🚀','3 sedi: Senise • Roma — siamo vicini a te 💚']; let mi=0; const wt=document.getElementById('waitingText'); document.getElementById('waiting').style.display='block'; const showMsg=()=>{btn.textContent='⏳ '+msgs[mi%msgs.length]; wt.textContent=msgs[mi%msgs.length]; mi++}; showMsg(); const slow=setInterval(showMsg,3500);
  try{
   const r=await fetch('https://formsubmit.co/ajax/'+'029250bc35e8ea307fa9188788880c0c',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Richiesta sito '+formula+' — '+v('biz'),formula:formula,attivita:v('biz'),citta:v('city'),whatsapp:v('phone'),email_cliente:v('email'),email:v('email'),name:v('biz'),_replyto:v('email'),_autoresponse:'Grazie per la tua richiesta a M 3.5 / Piramide 3.5! L\'abbiamo ricevuta e ti ricontattiamo presto su WhatsApp ed email per confermare tutto. Se hai scelto il sito da 300 euro, verifichiamo il dominio e ti mandiamo il link di pagamento per la prima rata da 100 euro. Per urgenze: WhatsApp 348 756 4418.',dominio_desiderato:sel==='domain'?v('domain'):'',descrizione_sito:v('desc'),consenso_privacy_ricontatto:'Sì',consenso_marketing:document.getElementById('marketing').checked?'Sì':'No',_template:'table'})});
   const d=await r.json().catch(()=>({}));
-  clearTimeout(slow); if(r.ok){btn.textContent='✅ Richiesta inviata! Ti ricontattiamo presto.';alert('Richiesta inviata! Ti ricontattiamo presto su WhatsApp.');}
+  clearInterval(slow); document.getElementById('waiting').style.display='none'; if(r.ok){btn.textContent='✅ Richiesta inviata! Ti ricontattiamo presto.';alert('Richiesta inviata! Ti ricontattiamo presto su WhatsApp.');}
   else{throw new Error(d.message||'errore')}
- }catch(e){clearTimeout(slow);btn.disabled=false;btn.textContent='Invia la richiesta — ci arriva via email';alert('Invio non riuscito: usa il pulsante WhatsApp qui sopra.');}
+ }catch(e){clearInterval(slow);document.getElementById('waiting').style.display='none';btn.disabled=false;btn.textContent='Invia la richiesta — ci arriva via email';alert('Invio non riuscito: usa il pulsante WhatsApp qui sopra.');}
 };
 render();
 </script></body></html>
