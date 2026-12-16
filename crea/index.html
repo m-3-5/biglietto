@@ -39,7 +39,7 @@ label{display:block;font-weight:800;margin:14px 0 6px}input,textarea{width:100%;
 </details></div>
 </div>
 <button class="cta" id="cta">Invia la richiesta su WhatsApp</button>
-<button class="cta" id="ctaMail" style="background:#fff;color:#10240a">Invia la richiesta — ci arriva via email</button>
+
 <div id="waiting" style="display:none;text-align:center;margin:14px 0;padding:16px;border-radius:18px;background:#ffffff14;border:1px solid #b6ff5e55"><div id="waitingIcon" style="font-size:64px;line-height:1.1">▲</div><div id="waitingText" style="font-size:19px;font-weight:800;margin-top:8px"></div><div style="opacity:.85;margin-top:6px">Stiamo inviando la tua richiesta… non chiudere la pagina 💚</div></div>
 <a class="alt" href="https://docs.google.com/forms/d/e/1FAIpQLSdCEHbtpq9DcGmPA26HMwyAe8BEgThrvNTTLSc6OsrJTVAgMg/viewform">Preferisci il modulo Google? Compilalo qui</a>
 <p class="small">Nessun pagamento ora: ti ricontattiamo per confermare tutto. WhatsApp 348 756 4418 • info@inm35.net</p>
@@ -58,8 +58,8 @@ label{display:block;font-weight:800;margin:14px 0 6px}input,textarea{width:100%;
 </main><script>
 const options=[
 {id:'diy',price:'1 €',badge:'PIÙ VELOCE',title:'LO FACCIO IO',desc:'Crei tu il sito con l’IA su <b>inm35.it</b>. Parti subito, senza aspettare nessuno.',cta:'Vai su inm35.it e crea il sito'},
-{id:'app',price:'50 €',badge:'CONSIGLIATO',title:'FATELO VOI NELL’APP',desc:'Lo costruiamo noi dentro l’app inm35.it. Tu ci descrivi esattamente come lo vuoi: noi lo realizziamo e i 50 € diventano anche credito per i servizi in app.',cta:'Invia la richiesta da 50 € su WhatsApp'},
-{id:'domain',price:'300 €',badge:'3 RATE DA 100 €',title:'SITO COMPLETO SUL MIO DOMINIO',desc:'Lo costruiamo noi sul dominio che scegli tu.<ul><li>Dominio personalizzato e sito completo</li><li>Testi, foto, servizi e prodotti</li><li>Google, SEO base e WhatsApp collegati</li><li>Magazzino digitale e promozioni</li><li>Formazione per gestirlo da solo</li><li>Dopo la richiesta verifichiamo il dominio e ti mandiamo via email/WhatsApp il link di pagamento: prima rata 100 € per partire, poi 100 € al mese per altre 2 rate</li></ul>',cta:'Invia la richiesta da 300 € su WhatsApp'}];
+{id:'app',price:'50 €',badge:'CONSIGLIATO',title:'FATELO VOI NELL’APP',desc:'Lo costruiamo noi dentro l’app inm35.it. Tu ci descrivi esattamente come lo vuoi: noi lo realizziamo e i 50 € diventano anche credito per i servizi in app.',cta:'💬 Invia la richiesta su WhatsApp'},
+{id:'domain',price:'300 €',badge:'3 RATE DA 100 €',title:'SITO COMPLETO SUL MIO DOMINIO',desc:'Lo costruiamo noi sul dominio che scegli tu.<ul><li>Dominio personalizzato e sito completo</li><li>Testi, foto, servizi e prodotti</li><li>Google, SEO base e WhatsApp collegati</li><li>Magazzino digitale e promozioni</li><li>Formazione per gestirlo da solo</li><li>Dopo la richiesta verifichiamo il dominio e ti mandiamo via email/WhatsApp il link di pagamento: prima rata 100 € per partire, poi 100 € al mese per altre 2 rate</li></ul>',cta:'💬 Invia la richiesta su WhatsApp'}];
 let sel='app';
 function render(){
  document.getElementById('opts').innerHTML=options.map(o=>`<button class="opt ${sel===o.id?'sel':''}" data-id="${o.id}"><span class="price">${o.price}</span><span class="badge">${o.badge}</span><div class="t">${o.title}</div><div class="d">${o.desc}</div></button>`).join('');
@@ -67,7 +67,7 @@ function render(){
  const o=options.find(x=>x.id===sel);
  document.getElementById('cta').textContent=o.cta;
  document.getElementById('fields').style.display=sel==='diy'?'none':'block';
- document.getElementById('ctaMail').style.display=sel==='diy'?'none':'block';
+ 
  document.getElementById('domainBox').style.display=sel==='domain'?'block':'none';
 }
 document.getElementById('cta').onclick=()=>{
@@ -76,7 +76,7 @@ document.getElementById('cta').onclick=()=>{
  if(!v('biz')||!v('city')||!v('phone')||!v('email')||!v('desc')){alert('Compila nome attività, città, WhatsApp, email e descrizione.');return}
  if(!document.getElementById('privacy').checked){alert('Per inviare devi accettare l’informativa privacy e il ricontatto.');return}
  const formula=sel==='app'?'50 € — Fatelo voi nell’app inm35.it':'300 € in 3 rate — Sito completo sul mio dominio';
- const text=`Ciao Max, voglio il sito: ${formula}\nAttività: ${v('biz')}\nCittà: ${v('city')}\nWhatsApp: ${v('phone')}\nEmail: ${v('email')}${sel==='domain'?'\nDominio desiderato: '+v('domain'):''}\nCome voglio il sito: ${v('desc')}`;
+ const text=`Ciao Max! 👋\nVorrei il mio sito: ${formula} ✨\n\n🏪 Attività: ${v('biz')}\n📍 Città: ${v('city')}\n📱 WhatsApp: ${v('phone')}\n✉️ Email: ${v('email')}${sel==='domain'?'\n🌐 Dominio desiderato: '+v('domain'):''}\n\n💭 Come lo vorrei:\n${v('desc')}\n\nGrazie! 💚`;
  location.href='https://wa.me/393487564418?text='+encodeURIComponent(text);
 };
 document.getElementById('ctaMail').onclick=async()=>{
