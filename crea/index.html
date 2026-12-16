@@ -1,0 +1,54 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Il tuo sito: 1 €, 50 € o 300 € in 3 rate | M 3.5 Piramide 3.5</title>
+<meta name="description" content="Crea il tuo sito con l'IA su inm35.it a 1 €, fallo creare da noi nell'app a 50 €, oppure sito completo sul tuo dominio a 300 € in 3 rate.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#06281d;color:#fff}
+.wrap{max-width:720px;margin:auto;padding:22px 16px 40px}.k{color:#b7f04a;font-weight:900;letter-spacing:.08em;font-size:13px}
+h1{font-size:42px;line-height:1.02;margin:8px 0}.sub{font-size:18px;color:#dff5e6;line-height:1.4}
+.opt{display:block;width:100%;text-align:left;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;border-radius:18px;padding:16px;margin:12px 0;cursor:pointer}
+.opt.sel{border-color:#b7f04a;background:rgba(183,240,74,.16)}.price{font-size:34px;font-weight:950;color:#b7f04a}
+.badge{display:inline-block;background:#ffcf3f;color:#221a00;font-weight:900;border-radius:999px;padding:4px 10px;font-size:12px;margin-left:8px;vertical-align:middle}
+.t{font-size:20px;font-weight:900;margin-top:4px}.d{font-size:16px;line-height:1.45;color:#eef8f0;margin-top:5px}
+label{display:block;font-weight:800;margin:14px 0 6px}input,textarea{width:100%;border:0;border-radius:13px;padding:14px;font-size:17px}
+.cta{display:block;width:100%;border:0;border-radius:999px;padding:17px;background:#b7f04a;color:#10240a;font-size:19px;font-weight:950;margin-top:18px;text-align:center;text-decoration:none}
+.alt{display:block;text-align:center;color:#dff5e6;margin-top:14px}.small{color:#cfe8d8;font-size:13px;line-height:1.45;margin-top:14px}ul{margin:8px 0 0 20px;padding:0}li{margin:4px 0}
+</style></head><body><main class="wrap">
+<div class="k">M 3.5 • PIRAMIDE 3.5 • SENISE E ROMA</div>
+<h1>Il tuo sito.<br>Tre modi per partire.</h1>
+<p class="sub">Scegli tu: lo fai in 2 minuti, lo facciamo noi nell’app, oppure ti costruiamo il sito completo sul tuo dominio.</p>
+<div id="opts"></div>
+<div id="fields">
+<label>Nome attività *</label><input id="biz" placeholder="Es. Pizzeria Da Mario">
+<label>Città *</label><input id="city" placeholder="Es. Senise">
+<label>Il tuo WhatsApp *</label><input id="phone" inputmode="tel" placeholder="Numero dove ricontattarti">
+<div id="domainBox" style="display:none"><label>Dominio che desideri</label><input id="domain" placeholder="Es. pizzeriadamario.it"></div>
+<label>Descrivi esattamente come vuoi il sito *</label>
+<textarea id="desc" rows="5" placeholder="Cosa vendi, servizi, prodotti, orari, colori e cosa devono fare i clienti: chiamare, prenotare, ordinare..."></textarea>
+</div>
+<button class="cta" id="cta">Invia la richiesta su WhatsApp</button>
+<a class="alt" href="https://docs.google.com/forms/d/e/1FAIpQLSdCEHbtpq9DcGmPA26HMwyAe8BEgThrvNTTLSc6OsrJTVAgMg/viewform">Preferisci il modulo Google? Compilalo qui</a>
+<p class="small">Nessun pagamento ora: ti ricontattiamo per confermare tutto. WhatsApp 348 756 4418 • info@inm35.net</p>
+</main><script>
+const options=[
+{id:'diy',price:'1 €',badge:'PIÙ VELOCE',title:'LO FACCIO IO',desc:'Crei tu il sito con l’IA su <b>inm35.it</b>. Parti subito, senza aspettare nessuno.',cta:'Vai su inm35.it e crea il sito'},
+{id:'app',price:'50 €',badge:'CONSIGLIATO',title:'FATELO VOI NELL’APP',desc:'Lo costruiamo noi dentro l’app inm35.it. Tu ci descrivi esattamente come lo vuoi: noi lo realizziamo e i 50 € diventano anche credito per i servizi in app.',cta:'Invia la richiesta da 50 € su WhatsApp'},
+{id:'domain',price:'300 €',badge:'3 RATE DA 100 €',title:'SITO COMPLETO SUL MIO DOMINIO',desc:'Lo costruiamo noi sul dominio che scegli tu.<ul><li>Dominio personalizzato e sito completo</li><li>Testi, foto, servizi e prodotti</li><li>Google, SEO base e WhatsApp collegati</li><li>Magazzino digitale e promozioni</li><li>Formazione per gestirlo da solo</li></ul>',cta:'Invia la richiesta da 300 € su WhatsApp'}];
+let sel='app';
+function render(){
+ document.getElementById('opts').innerHTML=options.map(o=>`<button class="opt ${sel===o.id?'sel':''}" data-id="${o.id}"><span class="price">${o.price}</span><span class="badge">${o.badge}</span><div class="t">${o.title}</div><div class="d">${o.desc}</div></button>`).join('');
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{sel=b.dataset.id;render()});
+ const o=options.find(x=>x.id===sel);
+ document.getElementById('cta').textContent=o.cta;
+ document.getElementById('fields').style.display=sel==='diy'?'none':'block';
+ document.getElementById('domainBox').style.display=sel==='domain'?'block':'none';
+}
+document.getElementById('cta').onclick=()=>{
+ if(sel==='diy'){location.href='https://inm35.it/crea-sito?ref=facebook-modulo-sito-1euro';return}
+ const v=id=>document.getElementById(id).value.trim();
+ if(!v('biz')||!v('city')||!v('phone')||!v('desc')){alert('Compila nome attività, città, WhatsApp e descrizione.');return}
+ const formula=sel==='app'?'50 € — Fatelo voi nell’app inm35.it':'300 € in 3 rate — Sito completo sul mio dominio';
+ const text=`Ciao Max, voglio il sito: ${formula}\nAttività: ${v('biz')}\nCittà: ${v('city')}\nWhatsApp: ${v('phone')}${sel==='domain'?'\nDominio desiderato: '+v('domain'):''}\nCome voglio il sito: ${v('desc')}`;
+ location.href='https://wa.me/393487564418?text='+encodeURIComponent(text);
+};
+render();
+</script></body></html>
