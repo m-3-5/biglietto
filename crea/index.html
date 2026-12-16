@@ -58,7 +58,7 @@ document.getElementById('ctaMail').onclick=()=>{
  const formula=sel==='app'?'50 € — Fatelo voi nell’app inm35.it':'300 € in 3 rate — Sito completo sul mio dominio';
  const subject='Richiesta sito '+formula+' — '+v('biz');
  const body=`Ciao Max, voglio il sito: ${formula}\nAttività: ${v('biz')}\nCittà: ${v('city')}\nWhatsApp: ${v('phone')}${sel==='domain'?'\nDominio desiderato: '+v('domain'):''}\nCome voglio il sito: ${v('desc')}`;
- location.href='mailto:startupm3.5@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+ location.href='mailto:'+['startupm3.5','gmail.com'].join('@')+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 };
 render();
 </script></body></html>
