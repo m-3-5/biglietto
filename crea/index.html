@@ -25,6 +25,18 @@ label{display:block;font-weight:800;margin:14px 0 6px}input,textarea{width:100%;
 <div id="domainBox" style="display:none"><label>Dominio che desideri</label><input id="domain" placeholder="Es. pizzeriadamario.it"></div>
 <label>Descrivi esattamente come vuoi il sito *</label>
 <textarea id="desc" rows="5" placeholder="Cosa vendi, servizi, prodotti, orari, colori e cosa devono fare i clienti: chiamare, prenotare, ordinare..."></textarea>
+<div style="text-align:left;background:#ffffff14;border:1px solid #ffffff33;border-radius:14px;padding:12px;margin:14px 0;font-size:14px;line-height:1.45">
+<label style="display:flex;gap:10px;align-items:flex-start;font-weight:600"><input id="privacy" type="checkbox" style="width:22px;height:22px;flex:0 0 auto"> <span>Ho letto l’informativa privacy e acconsento a essere ricontattato via WhatsApp ed email per questa richiesta e per il preventivo. *</span></label>
+<label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px"><input id="marketing" type="checkbox" style="width:22px;height:22px;flex:0 0 auto"> <span>Facoltativo: acconsento anche a ricevere offerte e novità M 3.5 / Piramide 3.5. Posso revocare in ogni momento.</span></label>
+<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">Informativa privacy (GDPR)</summary>
+<p><b>Titolare:</b> M 3.5 S.R.L. — sedi a Senise e Roma. Contatti: WhatsApp 348 756 4418, info@inm35.net.</p>
+<p><b>Dati raccolti:</b> nome attività, città, WhatsApp, email, dominio desiderato e descrizione del sito.</p>
+<p><b>Perché:</b> rispondere alla richiesta, preparare il preventivo, verificare il dominio, inviare conferma automatica e, se scegli il sito da 300 €, inviarti il link di pagamento. Base giuridica: misure precontrattuali su tua richiesta e tuo consenso al ricontatto.</p>
+<p><b>Chi li riceve:</b> M 3.5 S.R.L. e i fornitori tecnici necessari a far funzionare modulo ed email (GitHub Pages e FormSubmit). Non vendiamo i tuoi dati.</p>
+<p><b>Conservazione:</b> per il tempo necessario a gestire la richiesta e gli eventuali obblighi di legge; se non diventi cliente, cancellazione entro 12 mesi salvo obblighi diversi.</p>
+<p><b>I tuoi diritti:</b> accesso, rettifica, cancellazione, limitazione, opposizione, portabilità e revoca del consenso, scrivendo a info@inm35.net. Puoi anche reclamare al Garante Privacy.</p>
+<p>Il consenso marketing è separato e facoltativo: senza, ti ricontattiamo solo per questa richiesta.</p>
+</details></div>
 </div>
 <button class="cta" id="cta">Invia la richiesta su WhatsApp</button>
 <button class="cta" id="ctaMail" style="background:#fff;color:#10240a">Invia la richiesta — ci arriva via email</button>
@@ -49,6 +61,7 @@ document.getElementById('cta').onclick=()=>{
  if(sel==='diy'){location.href='https://inm35.it/crea-sito?ref=facebook-modulo-sito-1euro';return}
  const v=id=>document.getElementById(id).value.trim();
  if(!v('biz')||!v('city')||!v('phone')||!v('email')||!v('desc')){alert('Compila nome attività, città, WhatsApp, email e descrizione.');return}
+ if(!document.getElementById('privacy').checked){alert('Per inviare devi accettare l’informativa privacy e il ricontatto.');return}
  const formula=sel==='app'?'50 € — Fatelo voi nell’app inm35.it':'300 € in 3 rate — Sito completo sul mio dominio';
  const text=`Ciao Max, voglio il sito: ${formula}\nAttività: ${v('biz')}\nCittà: ${v('city')}\nWhatsApp: ${v('phone')}\nEmail: ${v('email')}${sel==='domain'?'\nDominio desiderato: '+v('domain'):''}\nCome voglio il sito: ${v('desc')}`;
  location.href='https://wa.me/393487564418?text='+encodeURIComponent(text);
@@ -56,10 +69,11 @@ document.getElementById('cta').onclick=()=>{
 document.getElementById('ctaMail').onclick=async()=>{
  const v=id=>document.getElementById(id).value.trim();
  if(!v('biz')||!v('city')||!v('phone')||!v('email')||!v('desc')){alert('Compila nome attività, città, WhatsApp, email e descrizione.');return}
+ if(!document.getElementById('privacy').checked){alert('Per inviare devi accettare l’informativa privacy e il ricontatto.');return}
  const formula=sel==='app'?'50 € — Fatelo voi nell’app inm35.it':'300 € in 3 rate — Sito completo sul mio dominio';
  const btn=document.getElementById('ctaMail'); btn.disabled=true; btn.textContent='Invio in corso…';
  try{
-  const r=await fetch('https://formsubmit.co/ajax/'+'029250bc35e8ea307fa9188788880c0c',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Richiesta sito '+formula+' — '+v('biz'),formula:formula,attivita:v('biz'),citta:v('city'),whatsapp:v('phone'),email_cliente:v('email'),email:v('email'),name:v('biz'),_replyto:v('email'),_autoresponse:'Grazie per la tua richiesta a M 3.5 / Piramide 3.5! L\'abbiamo ricevuta e ti ricontattiamo presto su WhatsApp ed email per confermare tutto. Se hai scelto il sito da 300 euro, verifichiamo il dominio e ti mandiamo il link di pagamento per la prima rata da 100 euro. Per urgenze: WhatsApp 348 756 4418.',dominio_desiderato:sel==='domain'?v('domain'):'',descrizione_sito:v('desc'),_template:'table'})});
+  const r=await fetch('https://formsubmit.co/ajax/'+'029250bc35e8ea307fa9188788880c0c',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Richiesta sito '+formula+' — '+v('biz'),formula:formula,attivita:v('biz'),citta:v('city'),whatsapp:v('phone'),email_cliente:v('email'),email:v('email'),name:v('biz'),_replyto:v('email'),_autoresponse:'Grazie per la tua richiesta a M 3.5 / Piramide 3.5! L\'abbiamo ricevuta e ti ricontattiamo presto su WhatsApp ed email per confermare tutto. Se hai scelto il sito da 300 euro, verifichiamo il dominio e ti mandiamo il link di pagamento per la prima rata da 100 euro. Per urgenze: WhatsApp 348 756 4418.',dominio_desiderato:sel==='domain'?v('domain'):'',descrizione_sito:v('desc'),consenso_privacy_ricontatto:'Sì',consenso_marketing:document.getElementById('marketing').checked?'Sì':'No',_template:'table'})});
   const d=await r.json().catch(()=>({}));
   if(r.ok){btn.textContent='✅ Richiesta inviata! Ti ricontattiamo presto.';alert('Richiesta inviata! Ti ricontattiamo presto su WhatsApp.');}
   else{throw new Error(d.message||'errore')}
